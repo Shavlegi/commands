@@ -48,6 +48,12 @@
   <button onclick="copyCmd(this)">📋 კოპირება</button>
 </div>
 
+<div class="cmd">
+  <div class="label">5. მკვდარი სარკის მუშათი შეცვლა (antix.list, ხაზი 2)</div>
+  <code>sudo sed -i '2s|http://ftp.cc.uoc.gr/mirrors/linux/mx/antix/trixie|http://repo.antixlinux.com/trixie|' /etc/apt/sources.list.d/antix.list &amp;&amp; sed -n '2p' /etc/apt/sources.list.d/antix.list</code>
+  <button onclick="copyCmd(this)">📋 კოპირება</button>
+</div>
+
 <p class="note">ახალი ბრძანებები აქ დაემატება.</p>
 
 <script>
