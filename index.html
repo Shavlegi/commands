@@ -25,20 +25,14 @@
 <h2>🔵 Bluetooth — Acer (antiX)</h2>
 
 <div class="cmd">
-  <div class="label">1. PulseAudio მუშაობს?</div>
-  <code>pulseaudio --check &amp;&amp; echo მუშაობს || echo არ მუშაობს</code>
+  <div class="label">6. პაკეტების სიის განახლება (ახალი სარკიდან)</div>
+  <code>sudo apt update</code>
   <button onclick="copyCmd(this)">📋 კოპირება</button>
 </div>
 
 <div class="cmd">
-  <div class="label">2. PulseAudio + Bluetooth მოდულის დაყენება</div>
-  <code>sudo apt update &amp;&amp; sudo apt install -y pulseaudio pulseaudio-module-bluetooth</code>
-  <button onclick="copyCmd(this)">📋 კოპირება</button>
-</div>
-
-<div class="cmd">
-  <div class="label">3. სარკეების (repos) ნახვა</div>
-  <code>ls /etc/apt/sources.list.d/ &amp;&amp; cat /etc/apt/sources.list.d/*</code>
+  <div class="label">5. მკვდარი სარკის მუშათი შეცვლა (antix.list, ხაზი 2)</div>
+  <code>sudo sed -i '2s|http://ftp.cc.uoc.gr/mirrors/linux/mx/antix/trixie|http://repo.antixlinux.com/trixie|' /etc/apt/sources.list.d/antix.list &amp;&amp; sed -n '2p' /etc/apt/sources.list.d/antix.list</code>
   <button onclick="copyCmd(this)">📋 კოპირება</button>
 </div>
 
@@ -49,12 +43,24 @@
 </div>
 
 <div class="cmd">
-  <div class="label">5. მკვდარი სარკის მუშათი შეცვლა (antix.list, ხაზი 2)</div>
-  <code>sudo sed -i '2s|http://ftp.cc.uoc.gr/mirrors/linux/mx/antix/trixie|http://repo.antixlinux.com/trixie|' /etc/apt/sources.list.d/antix.list &amp;&amp; sed -n '2p' /etc/apt/sources.list.d/antix.list</code>
+  <div class="label">3. სარკეების (repos) ნახვა</div>
+  <code>ls /etc/apt/sources.list.d/ &amp;&amp; cat /etc/apt/sources.list.d/*</code>
   <button onclick="copyCmd(this)">📋 კოპირება</button>
 </div>
 
-<p class="note">ახალი ბრძანებები აქ დაემატება.</p>
+<div class="cmd">
+  <div class="label">2. PulseAudio + Bluetooth მოდულის დაყენება</div>
+  <code>sudo apt update &amp;&amp; sudo apt install -y pulseaudio pulseaudio-module-bluetooth</code>
+  <button onclick="copyCmd(this)">📋 კოპირება</button>
+</div>
+
+<div class="cmd">
+  <div class="label">1. PulseAudio მუშაობს?</div>
+  <code>pulseaudio --check &amp;&amp; echo მუშაობს || echo არ მუშაობს</code>
+  <button onclick="copyCmd(this)">📋 კოპირება</button>
+</div>
+
+<p class="note">ახალი ბრძანებები ზემოთ ემატება.</p>
 
 <script>
 function copyCmd(btn) {
