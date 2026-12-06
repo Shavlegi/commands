@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ტერმინალის ბრძანებები</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d1117; color: #e6edf3; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; padding: 20px 16px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #8b949e; font-size: 14px; margin: 0 0 24px; }
+  h2 { font-size: 17px; margin: 28px 0 12px; }
+  .cmd { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .cmd .label { font-size: 14px; color: #c9d1d9; margin-bottom: 10px; }
+  .cmd code { display: block; background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 12px; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 14px; line-height: 1.5; word-break: break-all; white-space: pre-wrap; user-select: all; }
+  .cmd button { margin-top: 10px; width: 100%; padding: 12px; font-size: 15px; border: none; border-radius: 8px; background: #238636; color: #fff; cursor: pointer; }
+  .cmd button:active { background: #2ea043; }
+  .note { color: #8b949e; font-size: 13px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<h1>💻 ტერმინალის ბრძანებები</h1>
+<p class="sub">დააჭირე „კოპირებას", მერე ტერმინალში ჩასვი: Ctrl+Shift+V</p>
+
+<h2>🔵 Bluetooth — Acer (antiX)</h2>
+
+<div class="cmd">
+  <div class="label">1. PulseAudio მუშაობს?</div>
+  <code>pulseaudio --check &amp;&amp; echo მუშაობს || echo არ მუშაობს</code>
+  <button onclick="copyCmd(this)">📋 კოპირება</button>
+</div>
+
+<div class="cmd">
+  <div class="label">2. PulseAudio + Bluetooth მოდულის დაყენება</div>
+  <code>sudo apt update &amp;&amp; sudo apt install -y pulseaudio pulseaudio-module-bluetooth</code>
+  <button onclick="copyCmd(this)">📋 კოპირება</button>
+</div>
+
+<div class="cmd">
+  <div class="label">3. სარკეების (repos) ნახვა</div>
+  <code>ls /etc/apt/sources.list.d/ &amp;&amp; cat /etc/apt/sources.list.d/*</code>
+  <button onclick="copyCmd(this)">📋 კოპირება</button>
+</div>
+
+<p class="note">ახალი ბრძანებები აქ დაემატება.</p>
+
+<script>
+function copyCmd(btn) {
+  var code = btn.parentElement.querySelector('code').innerText;
+  function done() { btn.textContent = '✅ დაკოპირდა'; setTimeout(function(){ btn.textContent = '📋 კოპირება'; }, 2000); }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = code; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(done, function(){ fallback(); });
+  } else { fallback(); }
+}
+</script>
+</body>
+</html>
