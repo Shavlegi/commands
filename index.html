@@ -25,6 +25,18 @@
 <h2>🔵 Bluetooth — Acer (antiX)</h2>
 
 <div class="cmd">
+  <div class="label">8. Bluetooth მოდულის ჩატვირთვა (დაყენების შემდეგ)</div>
+  <code>pactl load-module module-bluetooth-discover</code>
+  <button onclick="copyCmd(this)">📋 კოპირება</button>
+</div>
+
+<div class="cmd">
+  <div class="label">7. PulseAudio-ს გაშვება (დაყენების შემდეგ)</div>
+  <code>pulseaudio --start &amp;&amp; pulseaudio --check &amp;&amp; echo მუშაობს</code>
+  <button onclick="copyCmd(this)">📋 კოპირება</button>
+</div>
+
+<div class="cmd">
   <div class="label">6. პაკეტების სიის განახლება (ახალი სარკიდან)</div>
   <code>sudo apt update</code>
   <button onclick="copyCmd(this)">📋 კოპირება</button>
